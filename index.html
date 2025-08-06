@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complaint Management System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    label, select, textarea, button, input[type="text"] {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 10px;
+      font-size: 16px;
+    }
+    .response {
+      background-color: #e0ffe0;
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 20px;
+      white-space: pre-wrap;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Complaint Management System</h2>
+
+    <label for="category">Select Category:</label>
+    <select id="category">
+      <option value="hostel">Hostel</option>
+      <option value="college">College</option>
+      <option value="transport">Transport</option>
+      <option value="canteen">Canteen</option>
+    </select>
+
+    <label for="manager">Manager Name:</label>
+    <input type="text" id="manager" placeholder="Enter manager's name (e.g., Mr. Kumar)" />
+
+    <label for="issue">Describe your Complaint:</label>
+    <textarea id="issue" rows="5" placeholder="Describe your issue..."></textarea>
+
+    <button onclick="submitComplaint()">Submit Complaint</button>
+
+    <div class="response" id="responseBox"></div>
+  </div>
+
+  <script>
+    function submitComplaint() {
+      const category = document.getElementById('category').value;
+      const issue = document.getElementById('issue').value.trim();
+      const managerInput = document.getElementById('manager').value.trim();
+      const responseBox = document.getElementById('responseBox');
+
+      if (!issue || !managerInput) {
+        alert('Please fill in all fields.');
+        return;
+      }
+
+      let responseMessage = "";
+
+      switch (category) {
+        case 'hostel':
+          responseMessage = `Hello,
+
+We've received your complaint about: "${issue}" in the hostel.
+
+Honestly, we know the Wi-Fi and water supply have had issues lately. We've raised the problem with the provider, but there's a slight delay due to repairs in the main line.
+
+We understand your frustration — a lot of students are affected and we’re doing what we can with the available staff.
+
+We’re working to solve this as soon as possible. Please bear with us.
+
+Regards,
+${managerInput} (Hostel Manager)`;
+          break;
+
+        case 'college':
+          responseMessage = `hello,
+
+We got your complaint: "${issue}" related to college facilities.
+
+Yes, we are aware the classroom fans and lights are not working properly in some blocks. Electricians were supposed to fix it yesterday, but they were pulled into an urgent task.
+
+Thanks for pointing it out. We’ll prioritize this and make sure it’s done soon.
+
+Thanks again,
+${managerInput} (College Facilities Manager)`;
+          break;
+
+        case 'transport':
+          responseMessage = `Dear student,
+
+Your concern regarding: "${issue}" has been received.
+
+A few buses were delayed due to traffic and some minor repairs. We understand how inconvenient this can be when students rely on punctual service.
+
+We are following up with drivers and making adjustments to avoid future delays.
+
+Thanks for your patience.
+
+Sincerely,
+${managerInput} (Transport Manager)`;
+          break;
+
+        case 'canteen':
+          responseMessage = `Hello,
+
+Regarding your complaint: "${issue}" in the canteen — we truly appreciate your feedback.
+
+We recently changed vendors, and there have been a few hiccups with food quality. We're discussing it with them seriously and monitoring the hygiene and taste.
+
+Thanks for raising your voice — it helps us fix things.
+
+Warm regards,
+${managerInput} (Canteen Manager)`;
+          break;
+      }
+
+      responseBox.innerText = responseMessage;
+      responseBox.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
